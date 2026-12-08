@@ -23,6 +23,7 @@ public class VersionService {
         put("v1_21_10", "v1_21_9");
         put("v26_1_1", "v26_1");
         put("v26_1_2", "v26_1");
+        put("v26_4", "v26_3");
     }};
     private final GSitMain gSitMain;
     private final String serverVersion;
