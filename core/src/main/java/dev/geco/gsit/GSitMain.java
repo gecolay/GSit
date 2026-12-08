@@ -82,6 +82,7 @@ public class GSitMain extends JavaPlugin {
     private GriefPreventionLink griefPreventionLink;
     private PlaceholderAPILink placeholderAPILink;
     private PlotSquaredLink plotSquaredLink;
+    private boolean plotSquaredEnabled;
     private WorldGuardLink worldGuardLink;
     private BStatsMetric bStatsMetric;
     private volatile String pluginSource;
@@ -130,6 +131,8 @@ public class GSitMain extends JavaPlugin {
     public PlaceholderAPILink getPlaceholderAPILink() { return placeholderAPILink; }
 
     public PlotSquaredLink getPlotSquaredLink() { return plotSquaredLink; }
+
+    public boolean isPlotSquaredEnabled() { return plotSquaredEnabled; }
 
     public WorldGuardLink getWorldGuardLink() { return worldGuardLink; }
 
@@ -317,7 +320,8 @@ public class GSitMain extends JavaPlugin {
         } else placeholderAPILink = null;
 
         plugin = Bukkit.getPluginManager().getPlugin("PlotSquared");
-        if(plugin != null && plugin.isEnabled() && configService.TRUSTED_REGION_ONLY) {
+        plotSquaredEnabled = plugin != null && plugin.isEnabled();
+        if(plotSquaredEnabled && configService.TRUSTED_REGION_ONLY) {
             plotSquaredLink = new PlotSquaredLink(this);
             if(!plotSquaredLink.isPlotSquaredVersionSupported()) plotSquaredLink = null;
         } else plotSquaredLink = null;
