@@ -29,6 +29,7 @@ public class CrawlEventHandler implements Listener {
     @EventHandler
     public void playerQuitEvent(PlayerQuitEvent event) { gSitMain.getCrawlService().clearPlayerCrawlTracking(event.getPlayer().getUniqueId()); }
 
+    @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void playerToggleSneakEvent(PlayerToggleSneakEvent event) {
         if((!gSitMain.getConfigService().C_DOUBLE_SNEAK && !gSitMain.getConfigService().C_CORRIDOR_CRAWL) || !event.isSneaking() || !gSitMain.getCrawlService().isAvailable()) return;

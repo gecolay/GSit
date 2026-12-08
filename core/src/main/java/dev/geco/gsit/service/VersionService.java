@@ -72,7 +72,7 @@ public class VersionService {
 
     public Object getLegacyPackageObjectInstance(String className, Object... parameters) {
         try {
-            Class<?> mcvPackageClass = Class.forName(gSitMain.getClass().getPackage().getName() + ".mcv.v1_17_1." + className);
+            Class<?> mcvPackageClass = Class.forName(gSitMain.getClass().getPackage().getName() + ".mcv.legacy." + className);
             if(parameters.length == 0) return mcvPackageClass.getConstructor().newInstance();
             Class<?>[] parameterTypes = Arrays.stream(parameters).map(Object::getClass).toArray(Class<?>[]::new);
             return mcvPackageClass.getConstructor(parameterTypes).newInstance(parameters);

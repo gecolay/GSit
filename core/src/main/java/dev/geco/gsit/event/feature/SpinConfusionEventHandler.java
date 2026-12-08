@@ -17,6 +17,7 @@ public class SpinConfusionEventHandler implements Listener {
         this.gSitMain = gSitMain;
     }
 
+    @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void playerStopPoseEvent(PlayerStopPoseEvent event) {
         if(event.getPose().getPoseType() != PoseType.SPIN) return;

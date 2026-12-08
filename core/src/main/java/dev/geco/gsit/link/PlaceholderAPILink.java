@@ -19,15 +19,18 @@ public class PlaceholderAPILink extends PlaceholderExpansion {
     @Override
     public boolean canRegister() { return gSitMain.isEnabled(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getName() { return gSitMain.getDescription().getName(); }
 
     @Override
     public @NotNull String getIdentifier() { return GSitMain.NAME.toLowerCase(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getAuthor() { return gSitMain.getDescription().getAuthors().toString(); }
 
+    @SuppressWarnings("deprecation")
     @Override
     public @NotNull String getVersion() { return gSitMain.getDescription().getVersion(); }
 

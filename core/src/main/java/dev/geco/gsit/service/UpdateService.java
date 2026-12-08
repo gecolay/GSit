@@ -52,6 +52,7 @@ public class UpdateService {
         });
     }
 
+    @SuppressWarnings("deprecation")
     private void sendUpdateMessage(CommandSender target) {
         String website = gSitMain.getDescription().getWebsite();
         Object path = target instanceof Player && gSitMain.getMessageService() instanceof PaperMessageService ? new MessageService.RawReplacement("<click:open_url:'" + website + "'>" + website + "</click>") : website;
@@ -74,6 +75,7 @@ public class UpdateService {
         }, false);
     }
 
+    @SuppressWarnings("deprecation")
     private void getModrinthVersion(Consumer<String> versionConsumer) {
         gSitMain.getTaskService().run(() -> {
             try {
@@ -163,6 +165,7 @@ public class UpdateService {
         }
     }
 
+    @SuppressWarnings("deprecation")
     private void setLatestVersion(String version, Runnable runnable) {
         latestVersion = version;
         if(latestVersion == null) {

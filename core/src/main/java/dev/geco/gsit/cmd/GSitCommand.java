@@ -24,6 +24,7 @@ public class GSitCommand implements CommandExecutor {
         this.gSitMain = gSitMain;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String[] args) {
         if(args.length == 0) {

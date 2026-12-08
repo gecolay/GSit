@@ -16,6 +16,7 @@ public class SpigotMessageService extends MessageService {
         try { Class.forName("net.md_5.bungee.api.ChatMessageType"); } catch(Throwable e) { allowBungeeMessages = false; }
     }
 
+    @SuppressWarnings("deprecation")
     public String toFormattedMessage(String text, Object... rawReplaceList) { return org.bukkit.ChatColor.translateAlternateColorCodes(AMPERSAND_CHAR, replaceHexColorsDirectly(replaceText(text, rawReplaceList).replace("<lang:key.sneak>", "Sneak"))); }
 
     public void sendMessage(@NotNull CommandSender target, String message, Object... replaceList) {
@@ -24,6 +25,7 @@ public class SpigotMessageService extends MessageService {
         target.sendMessage(translatedMessage);
     }
 
+    @SuppressWarnings("deprecation")
     public void sendActionBarMessage(@NotNull Player target, String message, Object... replaceList) {
         if(!allowBungeeMessages) return;
         String translatedMessage = getTranslatedMessage(message, getLanguageForTarget(target), replaceList);

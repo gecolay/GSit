@@ -46,6 +46,7 @@ public class BStatsMetric {
      * @param serviceId The id of the service. It can be found at <a
      *     href="https://bstats.org/what-is-my-plugin-id">What is my plugin id?</a>
      */
+    @SuppressWarnings("deprecation")
     public BStatsMetric(Plugin plugin, int serviceId) {
         this.plugin = plugin;
         // Get the config file
@@ -141,6 +142,7 @@ public class BStatsMetric {
         builder.appendField("coreCount", Runtime.getRuntime().availableProcessors());
     }
 
+    @SuppressWarnings("deprecation")
     private void appendServiceData(JsonObjectBuilder builder) {
         builder.appendField("pluginVersion", plugin.getDescription().getVersion());
     }

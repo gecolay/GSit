@@ -3,6 +3,8 @@
 .idea
 .fleet
 .DS_Store
+.claude/*
+!.claude/settings.json
 ## environment <--
 
 ## build -->

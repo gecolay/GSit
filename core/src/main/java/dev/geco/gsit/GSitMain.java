@@ -16,6 +16,7 @@ import dev.geco.gsit.event.BlockEventHandler;
 import dev.geco.gsit.event.CrawlEventHandler;
 import dev.geco.gsit.event.EntityEventHandler;
 import dev.geco.gsit.event.LegacyPacketHandler;
+import dev.geco.gsit.event.MountEventHandler;
 import dev.geco.gsit.event.PacketHandler;
 import dev.geco.gsit.event.PlayerEventHandler;
 import dev.geco.gsit.event.PlayerSitEventHandler;
@@ -225,6 +226,7 @@ public class GSitMain extends JavaPlugin {
         if(worldGuardLink != null) worldGuardLink.unregisterFlagHandlers();
     }
 
+    @SuppressWarnings("deprecation")
     private void setupCommands() {
         getCommand("gsit").setExecutor(new GSitCommand(this));
         getCommand("gsit").setTabCompleter(new GSitTabComplete(this));
@@ -254,9 +256,11 @@ public class GSitMain extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new SitEventHandler(this), this);
         getServer().getPluginManager().registerEvents(new CrawlEventHandler(this), this);
 
-        Listener mcvEntityEventHandler = versionService.isNewerOrVersion(1, 18) ? (Listener) versionService.getPackageObjectInstance("event.EntityEventHandler", this) : null;
-        if(mcvEntityEventHandler == null) mcvEntityEventHandler = (Listener) versionService.getLegacyPackageObjectInstance("event.EntityEventHandler", this);
-        if(mcvEntityEventHandler != null) getServer().getPluginManager().registerEvents(mcvEntityEventHandler, this);
+        Listener mountEventHandler;
+        if(versionService.isNewerOrVersion(1, 20, 5)) mountEventHandler = new MountEventHandler(this);
+        else if(versionService.isNewerOrVersion(1, 20, 3)) mountEventHandler = (Listener) versionService.getLegacyPackageObjectInstance("event.TransitionMountEventHandler", this);
+        else mountEventHandler = (Listener) versionService.getLegacyPackageObjectInstance("event.SpigotMountEventHandler", this);
+        if(mountEventHandler != null) getServer().getPluginManager().registerEvents(mountEventHandler, this);
 
         getServer().getPluginManager().registerEvents(new SpinConfusionEventHandler(this), this);
     }

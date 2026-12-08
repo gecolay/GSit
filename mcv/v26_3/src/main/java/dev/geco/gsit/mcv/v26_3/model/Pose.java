@@ -177,6 +177,7 @@ public class Pose implements dev.geco.gsit.model.Pose {
             @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
             public void projectileLaunchEvent(ProjectileLaunchEvent event) { if(event.getEntity().getShooter() == seatPlayer && !gSitMain.getConfigService().P_INTERACT) event.setCancelled(true); }
 
+            @SuppressWarnings("deprecation")
             @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
             public void playerAnimationEvent(PlayerAnimationEvent event) { if(event.getPlayer() == seatPlayer) playHandAnimation(event.getAnimationType() == PlayerAnimationType.ARM_SWING ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND); }
 

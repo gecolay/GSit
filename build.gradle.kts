@@ -1,27 +1,133 @@
+import io.papermc.paperweight.userdev.PaperweightUserDependenciesExtension
+import io.papermc.paperweight.userdev.PaperweightUserExtension
+import io.papermc.paperweight.userdev.ReobfArtifactConfiguration
+import io.papermc.paperweight.util.constants.REOBF_CONFIG
+import io.papermc.paperweight.util.constants.SPIGOT_NAMESPACE
+
 plugins {
     `java-library`
     `maven-publish`
-    id("com.gradleup.shadow") version "9.6.1"
     id("io.papermc.paperweight.userdev") version "2.0.0-beta.24" apply false
 }
 
+class McVersionModule(val project: Project) {
+    val name: String = project.name
+    val version: List<Int> = name.removePrefix("v").split('_').map(String::toInt)
+    val devBundle = project.property("mcv.devBundle").toString()
+    val java = project.property("mcv.java").toString().toInt()
+    val release = project.property("mcv.release").toString().toInt()
+    val craftBukkitPackage = project.findProperty("mcv.craftBukkitPackage")?.toString() ?: "org.bukkit.craftbukkit"
+    val obfuscated = project.findProperty("mcv.obfuscated")?.toString()?.toBoolean() ?: true
+}
+
+val versionOrder = Comparator<List<Int>> { a, b -> a.zip(b).map { (x, y) -> x.compareTo(y) }.firstOrNull { it != 0 } ?: a.size.compareTo(b.size) }
+
+val mcVersionModules = subprojects
+    .filter { it.projectDir.parentFile == rootDir.resolve("mcv") && it.projectDir.resolve("gradle.properties").isFile }
+    .map(::McVersionModule)
+    .sortedWith(compareBy(versionOrder) { it.version })
+
+val apiOnly = providers.gradleProperty("apiOnly").map(String::toBoolean).getOrElse(false)
+
 allprojects {
     repositories {
-        mavenLocal()
         mavenCentral()
-
         maven("https://repo.papermc.io/repository/maven-public/")
-        maven("https://maven.enginehub.org/repo/")
-        maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
-        maven("https://jitpack.io/")
+        maven("https://maven.enginehub.org/repo/") {
+            content {
+                includeGroupByRegex("com\\.sk89q(\\..*)?")
+                includeGroupByRegex("org\\.enginehub(\\..*)?")
+            }
+        }
+        maven("https://repo.extendedclip.com/content/repositories/placeholderapi/") {
+            content { includeGroup("me.clip") }
+        }
+        maven("https://jitpack.io/") {
+            content { includeGroupByRegex("com\\.github\\..*") }
+        }
     }
 
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xlint:deprecation")
     }
 
     tasks.withType<Javadoc>().configureEach {
         options.encoding = "UTF-8"
+    }
+}
+
+findProject(":legacy")?.run {
+    apply(plugin = "java-library")
+
+    dependencies {
+        "compileOnly"(project(":core"))
+        "compileOnly"("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    }
+
+    configure<JavaPluginExtension> {
+        disableAutoTargetJvm()
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    }
+
+    tasks.withType<JavaCompile>().configureEach {
+        options.release = 16
+    }
+}
+
+mcVersionModules.forEachIndexed { index, mcVersionModule ->
+    val ancestorSourceDirs = mcVersionModules.subList(0, index).reversed().map { it.name to it.project.layout.projectDirectory.dir("src/main/java") }
+
+    mcVersionModule.project.run {
+        apply(plugin = "java-library")
+        apply(plugin = "io.papermc.paperweight.userdev")
+
+        dependencies {
+            "compileOnly"(project(":core"))
+        }
+        (dependencies as ExtensionAware).extensions.getByType<PaperweightUserDependenciesExtension>().paperDevBundle(mcVersionModule.devBundle)
+
+        extensions.configure<PaperweightUserExtension> {
+            reobfArtifactConfiguration = if(mcVersionModule.obfuscated) ReobfArtifactConfiguration.REOBF_PRODUCTION else ReobfArtifactConfiguration.MOJANG_PRODUCTION
+        }
+
+        configure<JavaPluginExtension> {
+            disableAutoTargetJvm()
+            toolchain.languageVersion = JavaLanguageVersion.of(mcVersionModule.java)
+        }
+
+        tasks.withType<JavaCompile>().configureEach {
+            options.release = mcVersionModule.release
+        }
+
+        val ownSources = layout.projectDirectory.dir("src/main/java")
+        val inheritSources = tasks.register<Sync>("inheritSources") {
+            group = "build"
+            description = "Copies the sources this module inherits from older modules, rewritten to this module's packages."
+
+            val target = mcVersionModule.name
+            val craftBukkitPackage = mcVersionModule.craftBukkitPackage
+            val ownSourceDir = ownSources.asFile
+            val mcvPackage = Regex("""dev\.geco\.gsit\.mcv\.v[0-9_]+\.""")
+            val versionedCraftBukkitPackage = Regex("""org\.bukkit\.craftbukkit\.v[0-9]+_[0-9]+_R[0-9]+""")
+
+            inputs.files(ownSources).withPropertyName("ownSources")
+            inputs.property("craftBukkitPackage", craftBukkitPackage)
+            into(layout.buildDirectory.dir("generated/sources/inherited/java/main"))
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+            ancestorSourceDirs.forEach { (ancestor, ancestorSourceDir) ->
+                from(ancestorSourceDir) {
+                    eachFile {
+                        path = path.replace("/mcv/$ancestor/", "/mcv/$target/")
+                        if(ownSourceDir.resolve(path).exists()) exclude()
+                    }
+                    filter { line -> line.replace(mcvPackage, "dev.geco.gsit.mcv.$target.").replace(versionedCraftBukkitPackage, craftBukkitPackage) }
+                }
+            }
+        }
+
+        the<SourceSetContainer>()["main"].java.srcDir(inheritSources)
     }
 }
 
@@ -30,123 +136,86 @@ java {
 }
 
 dependencies {
-    api(project(":core"))
-    api(project(":v1_17_1", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_18", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_18_2", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_19", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_19_1", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_19_3", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_19_4", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_20", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_20_2", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_20_3", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_20_5", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_2", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_4", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_5", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_6", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_9", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v1_21_11", io.papermc.paperweight.util.constants.REOBF_CONFIG))
-    api(project(":v26_1", "default"))
-    api(project(":v26_2", "default"))
-    api(project(":v26_3", "default"))
+    implementation(project(":core"))
+    if(findProject(":legacy") != null) implementation(project(":legacy"))
+    mcVersionModules.forEach { mcVersionModule ->
+        implementation(project(mcVersionModule.project.path, if(mcVersionModule.obfuscated) REOBF_CONFIG else "default"))
+    }
 }
 
 tasks {
-    compileJava {
-        options.release = 16
-    }
-
     jar {
         enabled = false
     }
 
-    shadowJar {
-        group = "build"
-
-        archiveClassifier.set("")
-        archiveBaseName.set("${project.name}-base")
-        destinationDirectory.set(layout.buildDirectory.dir("generated/shadow-base"))
-
-        from(sourceSets.main.get().output)
-        from("resources") {
-            exclude("plugin.yml")
-        }
-
-        configurations = listOf(project.configurations.runtimeClasspath.get())
-
-        minimize()
-    }
-
-    val sources = mapOf(
-        "dev" to mapOf("website" to "https://github.com/gecolay/GSit"),
-        "github" to mapOf("website" to "https://github.com/gecolay/GSit"),
-        "modrinth" to mapOf("website" to "https://modrinth.com/plugin/gsit"),
-        "spigot" to mapOf("website" to "https://www.spigotmc.org/resources/GSit.62325"),
-        "paper" to mapOf("website" to "https://hangar.papermc.io/gecolay/GSit"),
-        "curseforge" to mapOf("website" to "https://www.curseforge.com/minecraft/bukkit-plugins/gsit")
+    val platforms = mapOf(
+        "dev" to "https://github.com/gecolay/GSit",
+        "github" to "https://github.com/gecolay/GSit",
+        "modrinth" to "https://modrinth.com/plugin/gsit",
+        "spigot" to "https://www.spigotmc.org/resources/GSit.62325",
+        "paper" to "https://hangar.papermc.io/gecolay/GSit",
+        "curseforge" to "https://www.curseforge.com/minecraft/bukkit-plugins/gsit"
     )
 
-    val resourceTasks = sources.mapValues { (sourceName, sourceProps) ->
-        register<ProcessResources>("processResources${sourceName.replaceFirstChar { it.uppercase() }}") {
+    val pluginClasspath = configurations.runtimeClasspath
+
+    val pluginJars = platforms.map { (platform, website) ->
+        val taskSuffix = platform.replaceFirstChar { it.uppercase() }
+
+        val pluginYml = register<ProcessResources>("processPluginYml$taskSuffix") {
+            val props = mapOf(
+                "name" to project.name,
+                "version" to project.version.toString(),
+                "description" to project.description.orEmpty(),
+                "website" to website,
+                "source" to platform,
+                "main" to "${project.group}.${project.name}Main"
+            )
+            inputs.properties(props)
+
             from("resources") {
                 include("plugin.yml")
             }
-            into(layout.buildDirectory.dir("generated/resources/$sourceName"))
-
-            val baseProps = mapOf(
-                "name" to project.name,
-                "version" to project.version.toString(),
-                "description" to project.description.orEmpty()
-            )
-            val props = baseProps + sourceProps + mapOf(
-                "source" to sourceName,
-                "main" to "${project.group}.${project.name}Main"
-            )
-
-            inputs.property("source", sourceName)
-            inputs.properties(props)
+            into(layout.buildDirectory.dir("generated/resources/$platform"))
 
             expand(props)
         }
-    }
 
-    val jarTasks = sources.keys.associateWith { sourceName ->
-        register<Jar>("shadowJar${sourceName.replaceFirstChar { it.uppercase() }}") {
+        register<Jar>("pluginJar$taskSuffix") {
             group = "build"
+            description = "Assembles the plugin jar for $platform."
 
-            val resourceTask = resourceTasks.getValue(sourceName)
+            destinationDirectory = layout.buildDirectory.dir(if(platform == "dev") "libs" else "libs/$platform")
 
-            dependsOn(shadowJar, resourceTask)
-
-            archiveClassifier.set("")
-            destinationDirectory.set(layout.buildDirectory.dir(if(sourceName == "dev") "libs" else "libs/$sourceName"))
-
-            from(zipTree(shadowJar.get().archiveFile)) {
+            dependsOn(pluginClasspath)
+            from({ pluginClasspath.get().map { zipTree(it) } }) {
                 exclude("META-INF/MANIFEST.MF")
             }
-            from(resourceTask)
+            from("resources") {
+                exclude("plugin.yml")
+            }
+            from(pluginYml)
 
             manifest {
-                attributes["paperweight-mappings-namespace"] = io.papermc.paperweight.util.constants.SPIGOT_NAMESPACE
+                attributes["paperweight-mappings-namespace"] = SPIGOT_NAMESPACE
             }
         }
     }
 
-    build {
-        dependsOn(jarTasks.values)
+    assemble {
+        dependsOn(pluginJars)
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            groupId = project.group.toString()
-            artifactId = project.name
-            version = project.version.toString()
-            artifact(tasks.named("shadowJarDev"))
+if(!apiOnly) {
+    publishing {
+        publications {
+            create<MavenPublication>("maven") {
+                groupId = project.group.toString()
+                artifactId = project.name
+                version = project.version.toString()
+                artifact(tasks.named("pluginJarDev"))
+            }
         }
     }
 }
