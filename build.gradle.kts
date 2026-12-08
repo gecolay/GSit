@@ -18,6 +18,7 @@ class McVersionModule(val project: Project) {
     val release = project.property("mcv.release").toString().toInt()
     val craftBukkitPackage = project.findProperty("mcv.craftBukkitPackage")?.toString() ?: "org.bukkit.craftbukkit"
     val obfuscated = project.findProperty("mcv.obfuscated")?.toString()?.toBoolean() ?: true
+    val removedSources = project.findProperty("mcv.removedSources")?.toString()?.split(',')?.map(String::trim)?.filter(String::isNotEmpty) ?: emptyList()
 }
 
 val versionOrder = Comparator<List<Int>> { a, b -> a.zip(b).map { (x, y) -> x.compareTo(y) }.firstOrNull { it != 0 } ?: a.size.compareTo(b.size) }
@@ -76,7 +77,11 @@ findProject(":legacy")?.run {
 }
 
 mcVersionModules.forEachIndexed { index, mcVersionModule ->
-    val ancestorSourceDirs = mcVersionModules.subList(0, index).reversed().map { it.name to it.project.layout.projectDirectory.dir("src/main/java") }
+    val ancestors = mcVersionModules.subList(0, index).reversed()
+    val ancestorSources = ancestors.mapIndexed { ancestorIndex, ancestor ->
+        val removedSources = (listOf(mcVersionModule) + ancestors.subList(0, ancestorIndex)).flatMap { it.removedSources }
+        Triple(ancestor.name, ancestor.project.layout.projectDirectory.dir("src/main/java"), removedSources)
+    }
 
     mcVersionModule.project.run {
         apply(plugin = "java-library")
@@ -116,8 +121,9 @@ mcVersionModules.forEachIndexed { index, mcVersionModule ->
             into(layout.buildDirectory.dir("generated/sources/inherited/java/main"))
             duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-            ancestorSourceDirs.forEach { (ancestor, ancestorSourceDir) ->
+            ancestorSources.forEach { (ancestor, ancestorSourceDir, removedSources) ->
                 from(ancestorSourceDir) {
+                    exclude(removedSources.map { "dev/geco/gsit/mcv/$ancestor/$it" })
                     eachFile {
                         path = path.replace("/mcv/$ancestor/", "/mcv/$target/")
                         if(ownSourceDir.resolve(path).exists()) exclude()
