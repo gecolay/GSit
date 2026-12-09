@@ -75,19 +75,19 @@ public class ConfigService {
     public ConfigService(GSitMain gSitMain) {
         this.gSitMain = gSitMain;
 
-        if(gSitMain.getVersionManager().isNewerOrVersion(1, 18, 2)) {
+        if(gSitMain.getVersionService().isNewerOrVersion(1, 18, 2)) {
             try {
                 File configFile = new File(gSitMain.getDataFolder(), "config.yml");
                 FileConfiguration config = YamlConfiguration.loadConfiguration(configFile);
-                InputStream configSteam = gSitMain.getResource("config.yml");
-                if(configSteam != null) {
-                    FileConfiguration configSteamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(configSteam, StandardCharsets.UTF_8));
-                    if(!config.getKeys(true).equals(configSteamConfig.getKeys(true))) {
-                        config.setDefaults(configSteamConfig);
+                InputStream configStream = gSitMain.getResource("config.yml");
+                if(configStream != null) {
+                    FileConfiguration configStreamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(configStream, StandardCharsets.UTF_8));
+                    if(!config.getKeys(true).equals(configStreamConfig.getKeys(true))) {
+                        config.setDefaults(configStreamConfig);
                         YamlConfigurationOptions options = (YamlConfigurationOptions) config.options();
                         options.parseComments(true).copyDefaults(true).width(500);
                         config.loadFromString(config.saveToString());
-                        for(String comments : config.getKeys(true)) config.setComments(comments, configSteamConfig.getComments(comments));
+                        for(String comments : config.getKeys(true)) config.setComments(comments, configStreamConfig.getComments(comments));
                         config.save(configFile);
                     }
                 } else gSitMain.saveDefaultConfig();

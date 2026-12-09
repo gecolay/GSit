@@ -36,7 +36,7 @@ public class GLayCommand implements CommandExecutor {
         }
 
         if(!gSitMain.getPoseService().isAvailable()) {
-            gSitMain.getMessageService().sendMessage(sender, "Messages.command-version-error", "%Version%", gSitMain.getVersionManager().getServerVersion());
+            gSitMain.getMessageService().sendMessage(sender, "Messages.command-version-error", "%Version%", gSitMain.getVersionService().getServerVersion());
             return true;
         }
 

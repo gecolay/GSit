@@ -46,7 +46,7 @@ public class SitService {
 
     public SitService(GSitMain gSitMain) {
         this.gSitMain = gSitMain;
-        baseOffset = gSitMain.getVersionManager().isNewerOrVersion(1, 20, 2) ? -0.025d : 0.1975d;
+        baseOffset = gSitMain.getVersionService().isNewerOrVersion(1, 20, 2) ? -0.025d : 0.1975d;
     }
 
     public double getBaseOffset() { return baseOffset; }
@@ -183,7 +183,7 @@ public class SitService {
 
         try {
             if(entity.isValid()) gSitMain.getEntityUtil().setEntityLocation(entity, returnLocation, sync);
-            if(seat.getSeatEntity().isValid() && !gSitMain.getVersionManager().isNewerOrVersion(1, 17)) gSitMain.getEntityUtil().setEntityLocation(seat.getSeatEntity(), returnLocation);
+            if(seat.getSeatEntity().isValid() && !gSitMain.getVersionService().isNewerOrVersion(1, 17)) gSitMain.getEntityUtil().setEntityLocation(seat.getSeatEntity(), returnLocation);
         } catch(IllegalStateException e) {
             if(!gSitMain.isFoliaServer()) gSitMain.getLogger().log(Level.WARNING, "Failed to set entity location", e);
         }

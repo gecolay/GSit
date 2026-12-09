@@ -51,7 +51,7 @@ abstract public class MessageService {
 
     public void loadMessages() {
         messages.clear();
-        boolean betterSave = gSitMain.getVersionManager().isNewerOrVersion(1, 18, 2);
+        boolean betterSave = gSitMain.getVersionService().isNewerOrVersion(1, 18, 2);
         try(JarFile jarFile = new JarFile(Paths.get(gSitMain.getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).toString())) {
             Enumeration<JarEntry> jarFiles = jarFile.entries();
             while(jarFiles.hasMoreElements()) {
@@ -63,15 +63,15 @@ abstract public class MessageService {
                     continue;
                 }
                 FileConfiguration lang = YamlConfiguration.loadConfiguration(langFile);
-                InputStream langSteam = gSitMain.getResource(jarEntry.getName());
-                if(langSteam != null) {
-                    FileConfiguration langSteamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(langSteam, StandardCharsets.UTF_8));
-                    if(lang.getKeys(true).equals(langSteamConfig.getKeys(true))) continue;
-                    lang.setDefaults(langSteamConfig);
+                InputStream langStream = gSitMain.getResource(jarEntry.getName());
+                if(langStream != null) {
+                    FileConfiguration langStreamConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(langStream, StandardCharsets.UTF_8));
+                    if(lang.getKeys(true).equals(langStreamConfig.getKeys(true))) continue;
+                    lang.setDefaults(langStreamConfig);
                     YamlConfigurationOptions options = (YamlConfigurationOptions) lang.options();
                     options.parseComments(true).copyDefaults(true).width(500);
                     lang.loadFromString(lang.saveToString());
-                    for(String comments : lang.getKeys(true)) lang.setComments(comments, langSteamConfig.getComments(comments));
+                    for(String comments : lang.getKeys(true)) lang.setComments(comments, langStreamConfig.getComments(comments));
                     lang.save(langFile);
                 } else if(!langFile.exists()) gSitMain.saveResource(jarEntry.getName(), false);
             }

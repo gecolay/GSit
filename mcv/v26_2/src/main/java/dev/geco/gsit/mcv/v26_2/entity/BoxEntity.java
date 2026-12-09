@@ -8,9 +8,9 @@ import org.bukkit.craftbukkit.CraftWorld;
 
 public class BoxEntity extends Shulker {
 
-    public BoxEntity(Location Location) {
-        super(EntityTypes.SHULKER, ((CraftWorld) Location.getWorld()).getHandle());
-        setPos(Location.getX(), Location.getY(), Location.getZ());
+    public BoxEntity(Location location) {
+        super(EntityTypes.SHULKER, ((CraftWorld) location.getWorld()).getHandle());
+        setPos(location.getX(), location.getY(), location.getZ());
         persist = false;
         setInvisible(true);
         setNoGravity(true);

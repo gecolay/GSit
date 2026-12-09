@@ -36,7 +36,7 @@ public class GCrawlCommand implements CommandExecutor {
             }
 
             if(!gSitMain.getCrawlService().isAvailable()) {
-                gSitMain.getMessageService().sendMessage(sender, "Messages.command-version-error", "%Version%", gSitMain.getVersionManager().getServerVersion());
+                gSitMain.getMessageService().sendMessage(sender, "Messages.command-version-error", "%Version%", gSitMain.getVersionService().getServerVersion());
                 return true;
             }
 

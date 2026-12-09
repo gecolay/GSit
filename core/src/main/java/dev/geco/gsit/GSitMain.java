@@ -92,7 +92,7 @@ public class GSitMain extends JavaPlugin {
 
     public static GSitMain getInstance() { return gSitMain; }
 
-    public VersionService getVersionManager() { return versionService; }
+    public VersionService getVersionService() { return versionService; }
 
     public ConfigService getConfigService() { return configService; }
 

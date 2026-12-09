@@ -27,7 +27,7 @@ public class CrawlService {
 
     public CrawlService(GSitMain gSitMain) {
         this.gSitMain = gSitMain;
-        available = gSitMain.getVersionManager().isNewerOrVersion(1, 18);
+        available = gSitMain.getVersionService().isNewerOrVersion(1, 18);
     }
 
     public boolean isAvailable() { return available; }

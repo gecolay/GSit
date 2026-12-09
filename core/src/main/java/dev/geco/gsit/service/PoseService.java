@@ -39,7 +39,7 @@ public class PoseService {
 
     public PoseService(GSitMain gSitMain) {
         this.gSitMain = gSitMain;
-        available = gSitMain.getVersionManager().isNewerOrVersion(1, 18);
+        available = gSitMain.getVersionService().isNewerOrVersion(1, 18);
     }
 
     public boolean isAvailable() { return available; }
