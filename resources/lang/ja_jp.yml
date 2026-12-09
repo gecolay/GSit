@@ -2,9 +2,9 @@ Plugin:
   plugin-enabled: "[P]&a プラグインは正常に有効になりました。"
   plugin-link: "[P]&6 %Link%&a と正常に連携されました！"
   plugin-update: "[P]&a 新しいバージョンが使用可能になりました:&6 %NewVersion%&a！ 現在使われているバージョン:&6 %Version%&a！ ここから最新版をダウンロード:&6 %Path%"
-  plugin-data: "[P]&c A connection to the data storage could not be established. Please check the server console!"
+  plugin-data: "[P]&c データストレージに接続できませんでした。サーバーコンソールを確認してください！"
   plugin-version: "[P]&c このプラグインは、このサーバーバージョンでは使えません！ (&b%Version%&c)"
-  plugin-reload: "[P]&a The plugin was successfully reloaded."
+  plugin-reload: "[P]&a プラグインは正常に再読み込みされました。"
   plugin-disabled: "[P]&a プラグインは正常に無効になりました。"
   plugin-prefix: "&7[&6GSit&7]"
 
@@ -26,7 +26,7 @@ Messages:
   action-sit-safe-error: "[P]&c ここに座るのは安全ではありません！"
   action-sit-region-error: "[P]&c この領域で座ることはできません！"
   action-sit-kick-error: "[P]&c そこには既に誰かが座っています！"
-  action-sit-error: "[P]&c Due to an error you can't sit here!"
+  action-sit-error: "[P]&c エラーのため、そこで座ることはできません！"
   action-sit-info: "&6 <lang:key.sneak>&a キーで立ち上がる。"
 
   action-playersit-info: "&6 <lang:key.sneak>&a キーで立ち上がる。"
@@ -37,7 +37,7 @@ Messages:
   action-pose-safe-error: "[P]&c ここでポーズをとることは安全ではありません！"
   action-pose-region-error: "[P]&c この領域でポーズをとることはできません！"
   action-pose-kick-error: "[P]&c そこでは既に誰かがポーズをとっています！"
-  action-pose-error: "[P]&c Due to an error you can't pose here!"
+  action-pose-error: "[P]&c エラーのため、そこでポーズをとることはできません！"
   action-pose-info: "&6 <lang:key.sneak>&a キーでポーズをやめる。"
 
   action-crawl-now-error: "[P]&c 今クロールをすることはできません！"

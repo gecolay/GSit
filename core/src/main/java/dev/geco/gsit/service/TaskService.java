@@ -71,6 +71,10 @@ public class TaskService {
     private void runDelayed(@NotNull Runnable runnable, boolean sync, @Nullable Entity entity, @Nullable Location location, long ticks) {
         if(!gSitMain.isEnabled()) return;
         if(gSitMain.supportsTaskFeature()) {
+            if(ticks <= 0) {
+                run(runnable, sync, entity, location);
+                return;
+            }
             if(entity != null) entity.getScheduler().runDelayed(gSitMain, scheduledTask -> runnable.run(), null, ticks);
             else if(location != null) Bukkit.getRegionScheduler().runDelayed(gSitMain, location, scheduledTask -> runnable.run(), ticks);
             else if(sync) Bukkit.getGlobalRegionScheduler().runDelayed(gSitMain, scheduledTask -> runnable.run(), ticks);

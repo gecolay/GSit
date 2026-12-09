@@ -2,9 +2,9 @@ Plugin:
   plugin-enabled: "[P]&a El plugin ha sido habilitado con éxito."
   plugin-link: "[P]&a ¡Se ha enlazado con&6 %Link%&a exitosamente!"
   plugin-update: "[P]&a Nueva Versión Disponible:&6 %NewVersion%&a! Actualmente se está usando la Versión:&6 %Version%&a! Descargar la última Versión desde:&6 %Path%"
-  plugin-data: "[P]&c A connection to the data storage could not be established. Please check the server console!"
+  plugin-data: "[P]&c ¡No se pudo establecer una conexión con el almacenamiento de datos! Por favor, revisa la consola del servidor."
   plugin-version: "[P]&c ¡Éste plugin no puede ser utilizado con la versión (&b%Version%&c) actual del servidor!"
-  plugin-reload: "[P]&a The plugin was successfully reloaded."
+  plugin-reload: "[P]&a El plugin ha sido recargado con éxito."
   plugin-disabled: "[P]&a El plugin ha sido deshabilitado con éxito."
   plugin-prefix: "&7[&6GSit&7]"
 
@@ -26,7 +26,7 @@ Messages:
   action-sit-safe-error: "[P]&c ¡No es seguro sentarte aquí!"
   action-sit-region-error: "[P]&c ¡No puedes sentarte en ésta región!"
   action-sit-kick-error: "[P]&c ¡Hay otra persona sentada aquí!"
-  action-sit-error: "[P]&c Due to an error you can't sit here!"
+  action-sit-error: "[P]&c ¡Debido a un error no puedes sentarte aquí!"
   action-sit-info: "&aUtiliza la tecla&6 <lang:key.sneak>&a para levantarte."
 
   action-playersit-info: "&aUtiliza la tecla&6 <lang:key.sneak>&a para levantarte."
@@ -37,7 +37,7 @@ Messages:
   action-pose-safe-error: "[P]&c ¡No es seguro recostarte aquí!"
   action-pose-region-error: "[P]&c ¡No puedes recostarte en ésta región!"
   action-pose-kick-error: "[P]&c ¡Hay otra persona recostada aquí!"
-  action-pose-error: "[P]&c Due to an error you can't pose here!"
+  action-pose-error: "[P]&c ¡Debido a un error no puedes recostarte aquí!"
   action-pose-info: "&aUtiliza la tecla&6 <lang:key.sneak>&a para levantarte."
 
   action-crawl-now-error: "[P]&c ¡No puedes agacharte ahora mismo!"

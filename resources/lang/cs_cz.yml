@@ -2,7 +2,7 @@ Plugin:
   plugin-enabled: "[P]&a Plugin byl úspěsně zapnut."
   plugin-link: "[P]&a Spojení s&6 %Link%&a proběhlo úspěšně!"
   plugin-update: "[P]&a Nová verze dostupná:&6 %NewVersion%&a! Aktuální nainstalovaná verze:&6 %Version%&a! Stáhni si nejnovější verzi na:&6 %Path%"
-  plugin-data: "[P]&c A connection to the data storage could not be established. Please check the server console!"
+  plugin-data: "[P]&c Nepodařilo se připojit k úložišti dat. Zkontroluj prosím konzoli serveru!"
   plugin-version: "[P]&c Plugin nemůže být používán s touhle verzí serveru! (&b%Version%&c)"
   plugin-reload: "[P]&a Plugin byl úspěšně znovu načten."
   plugin-disabled: "[P]&a Plugin byl úspěšně vypnut."
@@ -26,7 +26,7 @@ Messages:
   action-sit-safe-error: "[P]&c Tady není bezpečné sedět!"
   action-sit-region-error: "[P]&c V téhle oblasti nemůžeš sedět!"
   action-sit-kick-error: "[P]&c Tady už někdo sedí!"
-  action-sit-error: "[P]&c Due to an error you can't sit here!"
+  action-sit-error: "[P]&c Kvůli chybě si tady nemůžeš sednout!"
   action-sit-info: "&aPoužij&6 <lang:key.sneak>&a klávesu ke vstání"
 
   action-playersit-info: "&aPoužij&6 <lang:key.sneak>&a klávesu ke seskočení"
@@ -37,7 +37,7 @@ Messages:
   action-pose-safe-error: "[P]&c Tady není bezpečné pózovat!"
   action-pose-region-error: "[P]&c V téhle oblasti nemůžeš pózovat!"
   action-pose-kick-error: "[P]&c Tady už někdo pózuje!"
-  action-pose-error: "[P]&c Due to an error you can't pose here!"
+  action-pose-error: "[P]&c Kvůli chybě tady nemůžeš pózovat!"
   action-pose-info: "&aPoužij&6 <lang:key.sneak>&a klávesu ke zastavení pózování"
 
   action-crawl-now-error: "[P]&c Nemůžeš se právě teď plazit!"

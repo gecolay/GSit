@@ -2,7 +2,7 @@ Plugin:
   plugin-enabled: "[P]&a Le plugin a été activé avec succès."
   plugin-link: "[P]&a Lien avec&6 %Link%&a réussi !"
   plugin-update: "[P]&a Nouvelle version disponible :&6 %NewVersion%&a ! Vous êtes actuellement sur la version :&6 %Version%&a ! Téléchargez la dernière version sur :&6 %Path%"
-  plugin-data: "[P]&c A connection to the data storage could not be established. Please check the server console!"
+  plugin-data: "[P]&c Impossible d'établir une connexion avec le stockage des données. Veuillez vérifier la console du serveur !"
   plugin-version: "[P]&c Ce plugin ne peut pas être utilisé avec cette version de serveur ! (&b%Version%&c)"
   plugin-reload: "[P]&a Le plugin a été rechargé avec succès."
   plugin-disabled: "[P]&a Le plugin a été désactivé avec succès."
@@ -26,7 +26,7 @@ Messages:
   action-sit-safe-error: "[P]&c Il est dangereux de s'asseoir ici !"
   action-sit-region-error: "[P]&c Vous ne pouvez pas vous asseoir dans cette zone !"
   action-sit-kick-error: "[P]&c Quelqu'un est déjà assis là !"
-  action-sit-error: "[P]&c Due to an error you can't sit here!"
+  action-sit-error: "[P]&c À cause d'une erreur, vous ne pouvez pas vous asseoir ici !"
   action-sit-info: "&aUtiliser votre touche&6 <lang:key.sneak>&a pour vous lever."
 
   action-playersit-info: "&aUtiliser votre touche&6 <lang:key.sneak>&a pour vous lever."
@@ -37,7 +37,7 @@ Messages:
   action-pose-safe-error: "[P]&c Il est dangereux de vous allonger ici !"
   action-pose-region-error: "[P]&c Vous ne pouvez pas vous allonger dans cette zone !"
   action-pose-kick-error: "[P]&c Quelqu'un est déjà allonger là !"
-  action-pose-error: "[P]&c Due to an error you can't pose here!"
+  action-pose-error: "[P]&c À cause d'une erreur, vous ne pouvez pas vous allonger ici !"
   action-pose-info: "&aUtiliser votre touche&6 <lang:key.sneak>&a pour vous lever."
 
   action-crawl-now-error: "[P]&c Vous ne pouvez pas ramper maintenant !"
