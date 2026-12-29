@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 public class GCrawlTabComplete implements TabCompleter {
@@ -28,7 +29,7 @@ public class GCrawlTabComplete implements TabCompleter {
         if(args.length == 1) {
             if(gSitMain.getPermissionService().hasPermission(sender, "CrawlToggle", "Crawl.*")) complete.add("toggle");
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         } else if(args.length == 2) {
@@ -41,7 +42,7 @@ public class GCrawlTabComplete implements TabCompleter {
                 }
             }
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         } else if(args.length == 3) {
@@ -50,7 +51,7 @@ public class GCrawlTabComplete implements TabCompleter {
                 complete.add("off");
             }
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         }

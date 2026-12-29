@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.HashMap;
@@ -100,7 +101,7 @@ public class ConfigService {
     public void reload() {
         gSitMain.reloadConfig();
 
-        L_LANG = gSitMain.getConfig().getString("Lang.lang", "en_us").toLowerCase();
+        L_LANG = gSitMain.getConfig().getString("Lang.lang", "en_us").toLowerCase(Locale.ROOT);
         L_CLIENT_LANG = gSitMain.getConfig().getBoolean("Lang.client-lang", true);
 
         CHECK_FOR_UPDATE = gSitMain.getConfig().getBoolean("Options.check-for-update", true);
@@ -147,7 +148,7 @@ public class ConfigService {
         WORLDBLACKLIST = new HashSet<>(gSitMain.getConfig().getStringList("Options.WorldBlacklist"));
         WORLDWHITELIST = new HashSet<>(gSitMain.getConfig().getStringList("Options.WorldWhitelist"));
         fillBlacklistedMaterialList();
-        COMMANDBLACKLIST = gSitMain.getConfig().getStringList("Options.CommandBlacklist").stream().map(String::toLowerCase).collect(Collectors.toCollection(HashSet::new));
+        COMMANDBLACKLIST = gSitMain.getConfig().getStringList("Options.CommandBlacklist").stream().map(command -> command.toLowerCase(Locale.ROOT)).collect(Collectors.toCollection(HashSet::new));
         FEATUREFLAGS = new HashSet<>(gSitMain.getConfig().getStringList("Options.FeatureFlags"));
     }
 
@@ -158,7 +159,7 @@ public class ConfigService {
             try {
                 SitMaterialDefinition sitMaterialDefinition = parseSitMaterial(materialStr);
                 if(sitMaterialDefinition.material.startsWith("#")) {
-                    Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, NamespacedKey.minecraft(sitMaterialDefinition.material.substring(1).toLowerCase()), Material.class);
+                    Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, NamespacedKey.minecraft(sitMaterialDefinition.material.substring(1).toLowerCase(Locale.ROOT)), Material.class);
                     if(tag == null) continue;
                     for(Material tagMaterial : tag.getValues()) {
                         if(sitMaterialDefinition.blockData.isEmpty()) S_SITMATERIALS.put(tagMaterial, sitMaterialDefinition.offset);
@@ -166,7 +167,7 @@ public class ConfigService {
                     }
                     continue;
                 }
-                Material material = Material.valueOf(sitMaterialDefinition.material.toUpperCase());
+                Material material = Material.valueOf(sitMaterialDefinition.material.toUpperCase(Locale.ROOT));
                 if(sitMaterialDefinition.blockData.isEmpty()) S_SITMATERIALS.put(material, sitMaterialDefinition.offset);
                 else S_SITBLOCKDATA.put(Bukkit.createBlockData(material, sitMaterialDefinition.blockData), sitMaterialDefinition.offset);
             } catch(Throwable ignored) { }
@@ -180,7 +181,7 @@ public class ConfigService {
             try {
                 SitMaterialDefinition sitMaterialDefinition = parseSitMaterial(materialStr);
                 if(sitMaterialDefinition.material.startsWith("#")) {
-                    Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, NamespacedKey.minecraft(sitMaterialDefinition.material.substring(1).toLowerCase()), Material.class);
+                    Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, NamespacedKey.minecraft(sitMaterialDefinition.material.substring(1).toLowerCase(Locale.ROOT)), Material.class);
                     if(tag == null) continue;
                     for(Material tagMaterial : tag.getValues()) {
                         if(sitMaterialDefinition.blockData.isEmpty()) MATERIALBLACKLIST.add(tagMaterial);
@@ -188,7 +189,7 @@ public class ConfigService {
                     }
                     continue;
                 }
-                Material material = Material.valueOf(sitMaterialDefinition.material.toUpperCase());
+                Material material = Material.valueOf(sitMaterialDefinition.material.toUpperCase(Locale.ROOT));
                 if(sitMaterialDefinition.blockData.isEmpty()) MATERIALBLACKLIST.add(material);
                 else BLOCKDATABLACKLIST.add(Bukkit.createBlockData(material, sitMaterialDefinition.blockData));
             } catch(Throwable ignored) { }

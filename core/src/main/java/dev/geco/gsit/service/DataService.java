@@ -10,6 +10,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Locale;
 import java.util.logging.Level;
 
 public class DataService {
@@ -38,7 +39,7 @@ public class DataService {
         File dataFile = new File(gSitMain.getDataFolder(), "data/data.yml");
         if(!dataFile.exists()) gSitMain.saveResource("data/data.yml", false);
         FileConfiguration dataConfig = YamlConfiguration.loadConfiguration(dataFile);
-        type = dataConfig.getString("Database.type", "sqlite").toLowerCase();
+        type = dataConfig.getString("Database.type", "sqlite").toLowerCase(Locale.ROOT);
         host = dataConfig.getString("Database.host", "");
         port = dataConfig.getString("Database.port", "");
         database = dataConfig.getString("Database.database", "");

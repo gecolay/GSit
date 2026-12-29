@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 public class GSitTabComplete implements TabCompleter {
@@ -28,7 +29,7 @@ public class GSitTabComplete implements TabCompleter {
             if(gSitMain.getPermissionService().hasPermission(sender, "SitToggle", "Sit.*")) complete.add("toggle");
             if(gSitMain.getPermissionService().hasPermission(sender, "PlayerSitToggle", "PlayerSit.*") && gSitMain.getConfigService().PS_ALLOW_SIT) complete.add("playertoggle");
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         } else if(args.length == 2) {
@@ -49,7 +50,7 @@ public class GSitTabComplete implements TabCompleter {
                 }
             }
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         } else if(args.length == 3) {
@@ -62,7 +63,7 @@ public class GSitTabComplete implements TabCompleter {
                 complete.add("off");
             }
             if(!args[args.length - 1].isEmpty()) {
-                for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
+                for(String entry : complete) if(entry.toLowerCase(Locale.ROOT).startsWith(args[args.length - 1].toLowerCase(Locale.ROOT))) completeStarted.add(entry);
                 complete.clear();
             }
         }

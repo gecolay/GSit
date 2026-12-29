@@ -54,6 +54,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.Map;
 
 public class GSitMain extends JavaPlugin {
@@ -348,7 +349,7 @@ public class GSitMain extends JavaPlugin {
         if(source != null) return source;
         try(InputStream inputStream = getClassLoader().getResourceAsStream("plugin.yml")) {
             Map<?, ?> map = new Yaml().load(inputStream);
-            source = map.get("source").toString().toLowerCase();
+            source = map.get("source").toString().toLowerCase(Locale.ROOT);
         } catch(Throwable e) { source = "unknown"; }
         pluginSource = source;
         return source;

@@ -7,6 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class PlaceholderAPILink extends PlaceholderExpansion {
 
@@ -24,7 +25,7 @@ public class PlaceholderAPILink extends PlaceholderExpansion {
     public @NotNull String getName() { return gSitMain.getDescription().getName(); }
 
     @Override
-    public @NotNull String getIdentifier() { return GSitMain.NAME.toLowerCase(); }
+    public @NotNull String getIdentifier() { return GSitMain.NAME.toLowerCase(Locale.ROOT); }
 
     @SuppressWarnings("deprecation")
     @Override

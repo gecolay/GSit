@@ -17,6 +17,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
+import java.util.Locale;
 import java.util.Set;
 
 public class PlayerEventHandler implements Listener {
@@ -73,7 +74,7 @@ public class PlayerEventHandler implements Listener {
         Player player = event.getPlayer();
         if(message.length() <= 1 || (!gSitMain.getSitService().isEntitySitting(player) && !gSitMain.getPoseService().isPlayerPosing(player) && !gSitMain.getPlayerSitService().isPlayerInPlayerSitStack(player))) return;
 
-        message = message.substring(1).split(" ")[0].toLowerCase();
+        message = message.substring(1).split(" ")[0].toLowerCase(Locale.ROOT);
         if(!commands.contains(message) || gSitMain.getPermissionService().hasPermission(player, "ByPass.Command", "ByPass.*")) return;
 
         gSitMain.getMessageService().sendMessage(player, "Messages.action-blocked-error");

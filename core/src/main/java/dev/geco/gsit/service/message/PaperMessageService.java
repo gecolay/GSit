@@ -9,6 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -91,7 +92,7 @@ public class PaperMessageService extends MessageService {
                 else if(next == 'x') { hex = spacedHexAt(text, index + 2, current); length = 14; }
                 if(hex != null) {
                     if(formatted) result.append(RESET_TAG);
-                    result.append("<color:#").append(hex.toLowerCase()).append('>');
+                    result.append("<color:#").append(hex.toLowerCase(Locale.ROOT)).append('>');
                     formatted = false;
                     index += length - 1;
                     continue;
